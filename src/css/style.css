@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/source-serif-4-latin.woff2") format("woff2-variations");
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
 }
 
 :root {
