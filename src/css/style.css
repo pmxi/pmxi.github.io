@@ -9,6 +9,7 @@
 :root {
   --bg: #fff;
   --text: #171717;
+  --body: #404040;
   --muted: #525252;
   --soft: #737373;
   --faint: #a3a3a3;
@@ -26,7 +27,6 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: var(--font-sans);
   line-height: 1.5;
   color: var(--text);
@@ -35,19 +35,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2,
-p {
+h1, h2, p {
   margin: 0;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
 }
 
 a {
   color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 
-canvas {
-  display: block;
-  max-width: 100%;
+a:hover {
+  text-decoration-color: var(--text);
 }
 
 ::selection {
@@ -55,65 +62,10 @@ canvas {
   background: #e5e5e5;
 }
 
-.animate-in {
-  animation: fade-in-up 0.7s ease-out both;
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.home {
-  position: relative;
-  min-height: 100vh;
-}
-
-.canvas-wrapper {
-  display: none;
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: 55%;
-}
-
-.canvas-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to right, var(--bg) 0%, var(--bg) 5%, transparent 20%);
-}
-
-.lorenz-canvas {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 2s;
-}
-
-.intro,
-.posts {
-  position: relative;
-  z-index: 2;
+.page {
   max-width: 36rem;
+  margin: 4rem auto;
   padding-inline: 1.5rem;
-}
-
-.intro {
-  padding-block: 4rem 2.5rem;
-}
-
-.name {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 500;
 }
 
 .bio {
@@ -133,96 +85,71 @@ canvas {
   margin-top: 1.5rem;
 }
 
-.links a,
-.bio a,
-.content a {
-  text-decoration-color: var(--line);
-  text-underline-offset: 4px;
-  transition: color 0.15s, text-decoration-color 0.15s;
-}
-
 .links a {
   width: fit-content;
   color: var(--muted);
-  text-decoration-line: none;
+  text-decoration: none;
 }
 
-.links a:hover,
-.bio a:hover,
-.content a:hover {
+.links a:hover {
   color: var(--text);
-  text-decoration-color: var(--text);
 }
 
 .posts {
-  padding-bottom: 4rem;
-}
-
-.post-list {
   display: grid;
   gap: 1.5rem;
+  margin-top: 3rem;
 }
 
-.post-link {
+.posts a {
   display: block;
   text-decoration: none;
 }
 
-.post-title {
+.posts h2 {
   margin-bottom: 0.125rem;
   font-size: 17px;
   font-weight: 500;
 }
 
-.post-link:hover .post-title {
+.posts a:hover h2 {
   text-decoration: underline;
   text-decoration-color: var(--line);
   text-underline-offset: 4px;
 }
 
-.post-date,
-.article-date {
+time {
   color: var(--soft);
   font-size: 0.875rem;
 }
 
-.article {
-  max-width: 42rem;
-  margin: 4rem auto;
-  padding-inline: 1.5rem;
-}
-
-.back-link {
+.back {
   display: inline-block;
   margin-bottom: 2rem;
   color: var(--faint);
   font-size: 0.875rem;
   text-decoration: none;
-  transition: color 0.15s;
 }
 
-.back-link:hover {
+.back:hover {
   color: var(--text);
 }
 
-.article-title {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
+.post header {
+  margin-bottom: 2.5rem;
+}
+
+.post h1 {
   line-height: 1.25;
-  font-weight: 500;
 }
 
-.content {
-  margin-top: 2.5rem;
-}
-
-.content p {
+.post p {
   margin-block: 1rem;
-  color: #404040;
+  color: var(--body);
   line-height: 1.625;
 }
 
-.content h2 {
+.post h2 {
   margin-top: 2rem;
   margin-bottom: 1rem;
   font-size: 1.25rem;
@@ -231,26 +158,7 @@ canvas {
 }
 
 @media (min-width: 40rem) {
-  .article-title {
+  .post h1 {
     font-size: 1.875rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .canvas-wrapper {
-    display: block;
-  }
-
-  .intro {
-    display: flex;
-    min-height: 100vh;
-    flex-direction: column;
-    justify-content: center;
-    margin-left: 10%;
-    padding-block: 0;
-  }
-
-  .posts {
-    margin-left: 10%;
   }
 }
