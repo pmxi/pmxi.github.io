@@ -55,7 +55,7 @@ a:hover {
 
 ::selection {
   color: var(--text);
-  background: #e5e5e5;
+  background: var(--line);
 }
 
 .page {
