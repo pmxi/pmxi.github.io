@@ -46,7 +46,7 @@ a {
   color: inherit;
   text-decoration-color: var(--line);
   text-underline-offset: 0.25rem;
-  transition: color 0.15s, text-decoration-color 0.15s;
+  transition: text-decoration-color 0.15s;
 }
 
 a:hover {
@@ -121,6 +121,7 @@ time {
   color: var(--muted);
   font-size: 0.875rem;
   text-decoration: none;
+  transition: color 0.15s;
 }
 
 .back:hover {
