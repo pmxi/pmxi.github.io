@@ -65,6 +65,7 @@ a:hover {
 }
 
 .bio {
+  max-width: 50ch; /* isolated intro reads tight; .post p stays at .page width */
   line-height: 1.625;
 }
 
