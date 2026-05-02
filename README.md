@@ -1,5 +1,7 @@
 # psv6
 
+This is the personal site for Paras.
+
 Stands for paras site version 6.
 This iteration tears out most of the complexity of prior version of this site.
 I choose to do this because it
