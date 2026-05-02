@@ -12,7 +12,6 @@ I have accepted some drawbacks, such as
 
 I want well written HTML/CSS/JS no div hell and well organized and minimal CSS.
 
-
 python3 -m http.server 8006 -d src
 
 ## TODO
