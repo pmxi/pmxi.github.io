@@ -85,11 +85,6 @@ a:hover {
 
 .links a {
   width: fit-content;
-  text-decoration: none;
-}
-
-.links a:hover {
-  text-decoration-line: underline;
 }
 
 .posts {
@@ -107,11 +102,12 @@ a:hover {
   margin-bottom: 0.125rem;
   font-size: 1.125rem;
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
 }
 
 .posts a:hover h2 {
-  text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--text);
 }
 
 time {
