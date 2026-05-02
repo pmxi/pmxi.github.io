@@ -11,6 +11,7 @@
   --text: #171717;
   --muted: #525252;
   --line: #d4d4d4;
+  --prose-line-height: 1.625;
   --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
 }
 
@@ -70,7 +71,7 @@ a:hover {
 
 .bio {
   max-width: 50ch; /* isolated intro reads tight; .post p stays at .page width */
-  line-height: 1.625;
+  line-height: var(--prose-line-height);
 }
 
 .bio strong {
@@ -126,7 +127,7 @@ time {
 }
 
 .post p {
-  line-height: 1.625;
+  line-height: var(--prose-line-height);
 }
 
 .post h2 {
