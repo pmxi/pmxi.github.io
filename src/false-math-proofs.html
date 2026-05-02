@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Two (and a half) false math proofs and the errors hiding inside them." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="false math proofs" />
+    <meta property="og:description" content="Two (and a half) false math proofs and the errors hiding inside them." />
+    <meta property="og:url" content="https://parasmittal.com/false-math-proofs.html" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <title>false math proofs - Paras Mittal</title>
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  </head>
+  <body>
+    <main class="page">
+      <a href="/" class="back">&larr; Back</a>
+      <article class="post">
+        <header>
+          <h1>false math proofs</h1>
+          <time datetime="2023-02-19">February 19, 2023</time>
+        </header>
+
+        <p>Here are two false math proofs. I hope to find more subtle ones as most people spot the err in these.</p>
+
+        <p>This first one is rather obvious and fools no one. You can vary it by using say 2 separate variables \(x\) and \(y\) which are equal and then dividing by \(x-y\) on the 3rd line to make the divide by 0 error less conspicuous.</p>
+
+        $$
+        \begin{align}
+        x^2 - x^2 &= x^2 - x^2\\
+        \implies (x-x)(x+x) &= x(x-x) &\text{Difference of squares and factoring} \\
+        \implies x+x &= x &\text{Divide by \(x\)} \\
+        \end{align}
+        $$
+
+        <p>This one is slightly trickier, as it does not rely on the infamous divide by 0.</p>
+
+        $$
+        \begin{align}
+        i &= i^{4 \over 4} \\
+        &= \sqrt[4]{i^4} \\
+        &= \sqrt[4]{1} \\
+        &= 1 \\
+        \end{align}
+        $$
+
+        <p>Another one</p>
+
+        $$x^2=\underbrace{x+x+\cdots+x}_{(x\text{ times})}$$
+
+        $$\frac{d}{dx}x^2=\frac{d}{dx}[\underbrace{x+x+\cdots+x}_{(x\text{ times})}]$$
+
+        $$2x=1+1+\cdots+1=x$$
+
+        $$2=1$$
+
+        <p>A trickier one</p>
+
+        $$e^i = (e^i)^{(2\pi/2\pi)} = (e^{2\pi i})^{1/2\pi} = 1^{1/2\pi} = 1$$
+
+        <p>More at these threads <a href="https://math.stackexchange.com/q/348198">1</a>, <a href="https://mathoverflow.net/q/94742">2</a>.</p>
+      </article>
+    </main>
+  </body>
+</html>

@@ -30,5 +30,13 @@
       <pubDate>Fri, 19 Dec 2025 12:00:00 +0000</pubDate>
       <description>My journey picking a tech stack for this site</description>
     </item>
+
+    <item>
+      <title>false math proofs</title>
+      <link>https://parasmittal.com/false-math-proofs.html</link>
+      <guid isPermaLink="true">https://parasmittal.com/false-math-proofs.html</guid>
+      <pubDate>Sun, 19 Feb 2023 12:00:00 +0000</pubDate>
+      <description>Two (and a half) false math proofs and the errors hiding inside them.</description>
+    </item>
   </channel>
 </rss>
