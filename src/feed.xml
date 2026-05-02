@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Paras Mittal</title>
+    <link>https://parasmittal.com/</link>
+    <description>Posts by Paras Mittal.</description>
+    <language>en-us</language>
+    <atom:link href="https://parasmittal.com/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>installing linux on a laptop.</title>
+      <link>https://parasmittal.com/getting-linux.html</link>
+      <guid isPermaLink="true">https://parasmittal.com/getting-linux.html</guid>
+      <pubDate>Sun, 28 Dec 2025 12:00:00 +0000</pubDate>
+      <description>Experience setting up linux on a laptop</description>
+    </item>
+
+    <item>
+      <title>left leaning red black 2-3 binary search tree deletion</title>
+      <link>https://parasmittal.com/llrb.html</link>
+      <guid isPermaLink="true">https://parasmittal.com/llrb.html</guid>
+      <pubDate>Fri, 19 Dec 2025 12:00:00 +0000</pubDate>
+      <description>LLRB deletion explanation</description>
+    </item>
+
+    <item>
+      <title>i rebuilt this site</title>
+      <link>https://parasmittal.com/rebuilt-this-site.html</link>
+      <guid isPermaLink="true">https://parasmittal.com/rebuilt-this-site.html</guid>
+      <pubDate>Fri, 19 Dec 2025 12:00:00 +0000</pubDate>
+      <description>My journey picking a tech stack for this site</description>
+    </item>
+  </channel>
+</rss>
