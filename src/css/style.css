@@ -93,21 +93,10 @@ a:hover {
   margin-top: 3rem;
 }
 
-.posts a {
-  display: block;
-  text-decoration: none;
-}
-
 .posts h2 {
   margin-bottom: 0.125rem;
   font-size: 1.125rem;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-}
-
-.posts a:hover h2 {
-  text-decoration-color: var(--text);
 }
 
 time {
