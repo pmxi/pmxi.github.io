@@ -58,10 +58,10 @@ a:hover {
   text-decoration-color: var(--text);
 }
 
-::selection {
+/* ::selection {
   color: var(--text);
   background: var(--line);
-}
+} */
 
 .page {
   max-width: 36rem;
