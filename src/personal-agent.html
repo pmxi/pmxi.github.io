@@ -48,6 +48,10 @@
         </figure>
         <p>Over 900 of the repo's 1,845 commits are heartbeats. Most say "no changes," which is what a quiet half hour should look like.</p>
 
+        <h2>rex</h2>
+        <p>The piece that holds this together is <a href="https://rex.superlogical.com">Rex</a>, a terminal multiplexer from Superlogical that's still in preview. Its sessions run in a background server, so the heartbeat keeps going no matter what happens to the app window, and I can open the server's session from my laptop to watch it or type into it. The screenshot above is the heartbeat on my server, seen in Rex on my Mac. Claude Code also reports its status to Rex, so each tab shows whether an agent is working, blocked or done.</p>
+        <p>Rex has a CLI, which is what makes it work for agents. An agent can start a session, type into it and read the screen back (<code>rex send</code>, <code>rex send-key</code>, <code>rex capture</code>). When the heartbeat needs a restart, the agent does it itself; I told it so after it asked me to run a command: "you have rex cli and can do this on your own." My Mac's Rex server is also on my tailnet, so the agent on the server can run commands on my laptop, where iMessage, Contacts and my calendar live. There's no SSH from the server to the Mac. Rex is the bridge.</p>
+
         <h2>dreaming</h2>
         <p>Once a day, at the first heartbeat after 6 AM, the agent "dreams." It reads every prompt I typed into Claude Code since the last pass and looks for places where it fell short: I repeated an instruction, corrected a result, did a step it handed back to me, or was annoyed. For each one it works out why and fixes the instruction that should have prevented it. Then it cleans up tasks, merges duplicate notes, checks every course site and writes a short report. There are 48 reports so far.</p>
 
