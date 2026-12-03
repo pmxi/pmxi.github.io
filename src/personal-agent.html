@@ -26,13 +26,13 @@
 
         <p>Since October, an AI agent has handled my life admin. It reads both of my inboxes, tracks every deadline, keeps my calendar current and answers me on Telegram. This is how it works and what I've learned running it.</p>
 
-        <h2>the agent is a folder</h2>
+        <h2>1. the agent is a folder</h2>
         <p>The whole agent is a Git repository of Markdown files. Its instructions file, <code>AGENTS.md</code>, opens with:</p>
         <blockquote>This folder and its files are you and your memory.</blockquote>
         <p><code>docs/</code> has one file per todo (150 so far), per trip and per person I know, plus notes on my courses, money and job search. <code>scripts/</code> holds small tools the agent wrote for itself, such as one that pulls deadlines and grades from my course sites. When the agent learns something, it edits a file and commits.</p>
         <p>Plain files were the right call. The agent searches its memory with grep. Git gives me history and syncs the repo between my laptop and my server. I can read or fix anything in an editor. It also made the harness replaceable: the repo started in July as an OpenClaw workspace, then ran on Codex, and now runs on Claude Code. Each switch was cheap because the memory moved with it.</p>
 
-        <h2>the heartbeat</h2>
+        <h2>2. the heartbeat</h2>
         <p>Every 30 minutes, a long-running Claude Code session on my server wakes up. It runs one script that checks nine sources in parallel: Gmail, my Purdue Outlook, Gradescope, Brightspace, my calendars, my phone's location, iMessage, open tasks and git. Then it decides what to do: record a new deadline, add an event to my calendar, follow up on something waiting on someone else, or nothing. It messages me only when something needs me. Last, it commits and pushes.</p>
 
         <figure class="wide" style="--w: 60rem">
@@ -48,14 +48,14 @@
         </figure>
         <p>Over 900 of the repo's 1,845 commits are heartbeats. Most say "no changes," which is what a quiet half hour should look like.</p>
 
-        <h2>rex</h2>
+        <h2>3. rex</h2>
         <p>The piece that holds this together is <a href="https://www.superlogical.com/rex">Rex</a>, a terminal multiplexer from Superlogical that's still in preview. Its sessions run in a background server, so the heartbeat keeps going no matter what happens to the app window, and I can open the server's session from my laptop to watch it or type into it. The screenshot above is the heartbeat on my server, seen in Rex on my Mac. Claude Code also reports its status to Rex, so each tab shows whether an agent is working, blocked or done.</p>
         <p>Rex has a CLI, which is what makes it work for agents. An agent can start a session, type into it and read the screen back (<code>rex send</code>, <code>rex send-key</code>, <code>rex capture</code>). When the heartbeat needs a restart, the agent does it itself; I told it so after it asked me to run a command: "you have rex cli and can do this on your own." My Mac's Rex server is also on my tailnet, so the agent on the server can run commands on my laptop, where iMessage, Contacts and my calendar live. There's no SSH from the server to the Mac. Rex is the bridge.</p>
 
-        <h2>dreaming</h2>
+        <h2>4. dreaming</h2>
         <p>Once a day, at the first heartbeat after 6 AM, the agent "dreams." It reads every prompt I typed into Claude Code since the last pass and looks for places where it fell short: I repeated an instruction, corrected a result, did a step it handed back to me, or was annoyed. For each one it works out why and fixes the instruction that should have prevented it. Then it cleans up tasks, merges duplicate notes, checks every course site and writes a short report. There are 48 reports so far.</p>
 
-        <h2>corrections become rules</h2>
+        <h2>5. corrections become rules</h2>
         <p>When I correct the agent, it writes the rule into its instructions with the date and my exact words. Over 100 rules carry a date now. Some of the quotes behind them:</p>
         <ul>
           <li>"You're being insubordinate." It had refused to start a side project until I finished my study blocks for the day. Now it reminds me once and does the work.</li>
@@ -66,7 +66,7 @@
         </ul>
         <p>Keeping my words and the reason lets the agent judge cases the rule didn't anticipate. A bare procedure can't do that.</p>
 
-        <h2>what i learned</h2>
+        <h2>6. what i learned</h2>
         <p><strong>Don't overbuild.</strong> Agents love building pipelines, apps and metrics. When I started practicing public speaking, an agent built me a whole feedback pipeline. I deleted it the same day; now I send a video and it analyzes whatever that clip needs. The second rule in <code>AGENTS.md</code> now reads: "Do the work directly with existing tools instead of building custom pipelines, apps or fixed metrics. Too much structure gets in the way of agents."</p>
         <p><strong>Call APIs directly.</strong> I gave two agents email command-line tools and two agents the raw Gmail and Microsoft Graph APIs, and had all four do the same six email tasks. All four got the same answers. The CLI agents took 42–44 tool calls and about 5 minutes. The API agents took 15–19 calls and about 2.5 minutes. The wrappers only added flags to learn and output to parse.</p>
         <p><strong>Privacy has a cost.</strong> Everything the agent reads goes to the model provider. My personal notes are off-limits: it opens a note only when I name it or a task needs one specific term.</p>
