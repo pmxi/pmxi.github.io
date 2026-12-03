@@ -36,25 +36,20 @@
         <p>Every 30 minutes, a long-running Claude Code session on my server wakes up. It runs one script that checks nine sources in parallel: Gmail, my Purdue Outlook, Gradescope, Brightspace, my calendars, my phone's location, iMessage, open tasks and git. Then it decides what to do: record a new deadline, add an event to my calendar, follow up on something waiting on someone else, or nothing. It messages me only when something needs me. Last, it commits and pushes.</p>
 
         <figure class="wide" style="--w: 60rem">
-          <a href="/img/personal-agent/heartbeat.webp"><img src="/img/personal-agent/heartbeat.webp" width="2471" height="1475" alt="Terminal showing a heartbeat run that records a quiz grade, then a Telegram voice message asking about upcoming exams, answered with a table of exam dates" /></a>
-          <figcaption>The heartbeat session tonight. At 10:23 PM it noticed a quiz grade. Then I asked by voice note when my next exams are. Rooms, times and a grade are redacted.</figcaption>
+          <a href="/img/personal-agent/heartbeat-rex.webp"><img src="/img/personal-agent/heartbeat-rex.webp" width="3024" height="1774" alt="The heartbeat session in a terminal. At 11:23 PM it finds a genuine Coinbase email in Gmail spam and queues it for the morning summary instead of messaging me." /></a>
+          <figcaption>The heartbeat at 11:23 PM. A real Coinbase email had landed in spam, and it decided the notice could wait for my morning summary.</figcaption>
         </figure>
 
         <p>The same session is my chat inbox. Claude Code's channels feature pushes each Telegram message into it, from a bot that only accepts my account, and voice notes work. Because the session that answers also ran every heartbeat that day, it already knows what came in.</p>
-        <p>Over 900 of the repo's 1,845 commits are heartbeats. Most say "no changes," which is what a quiet half hour should look like.</p>
 
-        <figure class="wide" style="--w: 797px">
-          <a href="/img/personal-agent/gitlog.webp"><img src="/img/personal-agent/gitlog.webp" width="1594" height="838" alt="git log of a morning: heartbeat commits every 30 minutes, a dream pass at 6:25 AM and a rule change at 11:44 AM" /></a>
-          <figcaption>This morning in the commit log. The 6:25 AM heartbeat ran the daily dream. At 11:44 AM the agent added a rule after telling me I had no quiz today. I did.</figcaption>
+        <figure class="phone">
+          <a href="/img/personal-agent/telegram-flight.webp"><img src="/img/personal-agent/telegram-flight.webp" width="1320" height="2868" alt="Telegram chat with the agent's bot: I'm on a flight with Wi-Fi only for messaging apps, it offers to be my browser and confirms the flight is on time, then lists the Hacker News front page." /></a>
+          <figcaption>On a flight with Wi-Fi only for messaging apps, the bot was my browser.</figcaption>
         </figure>
+        <p>Over 900 of the repo's 1,845 commits are heartbeats. Most say "no changes," which is what a quiet half hour should look like.</p>
 
         <h2>dreaming</h2>
         <p>Once a day, at the first heartbeat after 6 AM, the agent "dreams." It reads every prompt I typed into Claude Code since the last pass and looks for places where it fell short: I repeated an instruction, corrected a result, did a step it handed back to me, or was annoyed. For each one it works out why and fixes the instruction that should have prevented it. Then it cleans up tasks, merges duplicate notes, checks every course site and writes a short report. There are 48 reports so far.</p>
-
-        <figure class="wide" style="--w: 672px">
-          <a href="/img/personal-agent/dream.webp"><img src="/img/personal-agent/dream.webp" width="1344" height="494" alt="Excerpt of a dream report listing agent failures, their causes and fixes" /></a>
-          <figcaption>Part of today's dream report.</figcaption>
-        </figure>
 
         <h2>corrections become rules</h2>
         <p>When I correct the agent, it writes the rule into its instructions with the date and my exact words. Over 100 rules carry a date now. Some of the quotes behind them:</p>
