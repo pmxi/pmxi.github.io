@@ -54,18 +54,7 @@
         <h2>4. dreaming</h2>
         <p>Once a day, at the first heartbeat after 6 AM, the agent "dreams." It reads every prompt I typed into Claude Code since the last pass and looks for places where it fell short: I repeated an instruction, corrected a result, did a step it handed back to me, or was annoyed. For each one it works out why and fixes the instruction that should have prevented it. Then it cleans up tasks, merges duplicate notes, checks every course site and writes a short report. There are 48 reports so far.</p>
 
-        <h2>5. corrections become rules</h2>
-        <p>When I correct the agent, it writes the rule into its instructions with the date and my exact words. Over 100 rules carry a date now. Some of the quotes behind them:</p>
-        <ul>
-          <li>"You're being insubordinate." It had refused to start a side project until I finished my study blocks for the day. Now it reminds me once and does the work.</li>
-          <li>"why are you using render? am i paying for that?" Now it says what something costs before using a paid service.</li>
-          <li>"You should have made a single script that you can run and gets the info from the relevant backend API by now." Now, the second time it fetches the same data from a website, it writes a script that calls the site's API.</li>
-          <li>"You could use my location… if you were smarter, you would have noticed." I was still at home six minutes before a shuttle check-in. Now it watches my location before anything with a fixed departure time and messages me if I haven't left.</li>
-          <li>"You don't need to be writing 'reports' for every question I ask." Now it answers in chat.</li>
-        </ul>
-        <p>Keeping my words and the reason lets the agent judge cases the rule didn't anticipate. A bare procedure can't do that.</p>
-
-        <h2>6. what i learned</h2>
+        <h2>5. what i learned</h2>
         <p><strong>Don't overbuild.</strong> Agents love building pipelines, apps and metrics. When I started practicing public speaking, an agent built me a whole feedback pipeline. I deleted it the same day; now I send a video and it analyzes whatever that clip needs. The second rule in <code>AGENTS.md</code> now reads: "Do the work directly with existing tools instead of building custom pipelines, apps or fixed metrics. Too much structure gets in the way of agents."</p>
         <p><strong>Call APIs directly.</strong> I gave two agents email command-line tools and two agents the raw Gmail and Microsoft Graph APIs, and had all four do the same six email tasks. All four got the same answers. The CLI agents took 42–44 tool calls and about 5 minutes. The API agents took 15–19 calls and about 2.5 minutes. The wrappers only added flags to learn and output to parse.</p>
         <p><strong>Privacy has a cost.</strong> Everything the agent reads goes to the model provider. My personal notes are off-limits: it opens a note only when I name it or a task needs one specific term.</p>
