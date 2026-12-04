@@ -8,6 +8,14 @@
     <atom:link href="https://parasmittal.com/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
+      <title>my personal agent</title>
+      <link>https://parasmittal.com/personal-agent.html</link>
+      <guid isPermaLink="true">https://parasmittal.com/personal-agent.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An AI agent that reads my email, tracks my deadlines and turns every correction into a rule</description>
+    </item>
+
+    <item>
       <title>installing linux on a laptop.</title>
       <link>https://parasmittal.com/getting-linux.html</link>
       <guid isPermaLink="true">https://parasmittal.com/getting-linux.html</guid>
