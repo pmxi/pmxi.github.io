@@ -171,3 +171,11 @@ time {
   font-size: 0.875rem;
   line-height: 1.5;
 }
+
+/* bullet glyphs for the link list and the posts list */
+.links a,
+.posts article {
+  display: list-item;
+  list-style: disc outside;
+  margin-left: 1.25rem;
+}
