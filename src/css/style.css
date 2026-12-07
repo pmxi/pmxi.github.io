@@ -1,18 +1,9 @@
-@font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
-}
-
+/* black and white: browser default colors, dark mode follows the system */
 :root {
-  --bg: #fff;
-  --text: #171717;
-  --muted: #525252;
-  --line: #d4d4d4;
-  --prose-line-height: 1.625;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  color-scheme: light dark;
+  --muted: color-mix(in srgb, currentColor 70%, transparent);
+  --line: color-mix(in srgb, currentColor 25%, transparent);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * {
@@ -20,16 +11,15 @@
 }
 
 html {
-  font-size: 1.125rem;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-serif);
-  line-height: 1.5;
-  color: var(--text);
-  background: var(--bg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background: Canvas;
+  color: CanvasText;
 }
 
 h1, h2 {
@@ -37,45 +27,35 @@ h1, h2 {
 }
 
 p {
-  margin-block: 0.75em;
+  margin-block: 0 1rem;
 }
 
 h1 {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  font-weight: 500;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
 }
 
 a {
   color: inherit;
-  text-decoration-color: var(--line);
-  text-underline-offset: 0.25rem;
-  transition: text-decoration-color 0.15s;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-color: var(--text);
+  text-decoration-thickness: 2px;
 }
 
-/* ::selection {
-  color: var(--text);
-  background: var(--line);
-} */
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
 
 .page {
-  max-width: 36rem;
-  margin: 2.5rem auto;
-  padding-inline: 1.5rem;
-}
-
-.bio {
-  max-width: 50ch; /* isolated intro reads tight; .post p stays at .page width */
-  line-height: var(--prose-line-height);
-}
-
-.bio strong {
-  font-weight: 500;
+  max-width: 47rem; /* 44rem of text plus padding */
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.5rem;
 }
 
 .links {
@@ -86,18 +66,18 @@ a:hover {
 
 .links a {
   width: fit-content;
+  overflow-wrap: anywhere;
 }
 
 .posts {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-top: 3rem;
 }
 
 .posts h2 {
-  margin-bottom: 0.125rem;
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: normal;
 }
 
 time {
@@ -111,11 +91,10 @@ time {
   color: var(--muted);
   font-size: 0.875rem;
   text-decoration: none;
-  transition: color 0.15s;
 }
 
 .back:hover {
-  color: var(--text);
+  color: inherit;
 }
 
 .post header {
@@ -123,11 +102,9 @@ time {
 }
 
 .post h1 {
-  line-height: 1.25;
-}
-
-.post p {
-  line-height: var(--prose-line-height);
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.2;
 }
 
 .post h2 {
@@ -135,12 +112,17 @@ time {
   margin-bottom: 1rem;
   font-size: 1.25rem;
   line-height: 1.4;
-  font-weight: 500;
 }
 
 .post code {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 0.85em;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+/* wide equations scroll on their own instead of widening the page */
+.post mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .post blockquote {
@@ -148,7 +130,6 @@ time {
   padding-left: 1rem;
   border-left: 2px solid var(--line);
   color: var(--muted);
-  line-height: var(--prose-line-height);
 }
 
 .post ul {
@@ -157,7 +138,6 @@ time {
 
 .post li {
   margin-block: 0.5em;
-  line-height: var(--prose-line-height);
 }
 
 .post figure {
@@ -170,6 +150,11 @@ time {
   left: 50%;
   width: min(var(--w), calc(100vw - 2rem));
   transform: translateX(-50%);
+}
+
+.post figure.phone {
+  width: min(100%, 20rem);
+  margin-inline: auto;
 }
 
 .post figure img {
@@ -185,15 +170,4 @@ time {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.5;
-}
-
-@media (min-width: 40rem) {
-  .post h1 {
-    font-size: 1.875rem;
-  }
-}
-
-.post figure.phone {
-  width: min(100%, 20rem);
-  margin-inline: auto;
 }
