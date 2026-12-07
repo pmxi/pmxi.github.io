@@ -179,3 +179,9 @@ time {
   list-style: disc outside;
   margin-left: 1.25rem;
 }
+
+/* "Posts" heading above the list */
+.posts .section-heading {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
