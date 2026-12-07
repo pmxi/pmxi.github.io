@@ -182,6 +182,7 @@ time {
 
 /* "Posts" heading above the list */
 .posts .section-heading {
-  font-size: 1.25rem;
+  font-size: clamp(1.5rem, 4.5vw, 1.875rem);
   font-weight: bold;
+  line-height: 1.2;
 }
